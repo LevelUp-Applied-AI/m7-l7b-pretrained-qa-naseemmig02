@@ -4,6 +4,7 @@ Module 7 Week B — Applied Lab: Pre-Trained QA Evaluation on Tech/Entertainment
 Implement the functions below. See the lab guide for full task descriptions.
 """
 
+import collections
 import json
 import os
 import re
@@ -53,16 +54,33 @@ def load_examples(data_path: str) -> pd.DataFrame:
 # -- Task 1: Normalization + EM + F1 (same as drill) -------------------------
 
 def normalize_answer(s: str) -> str:
-    """SQuAD-style normalization (see drill / reading)."""
-    # TODO: apply the four-step SQuAD normalization (lowercase, strip articles, strip punctuation, collapse whitespace);
-    #       remember the article strip needs word-boundary regex
-    raise NotImplementedError("normalize_answer not implemented")
+    """SQuAD-style normalization (see drill / reading).
+
+    Steps applied in order:
+      1. Lowercase
+      2. Remove punctuation
+      3. Remove articles (a, an, the) using word-boundary regex
+      4. Collapse whitespace
+    """
+    # Step 1: lowercase
+    s = s.lower()
+
+    # Step 2: remove punctuation
+    s = "".join(ch for ch in s if ch not in set(string.punctuation))
+
+    # Step 3: strip articles — word-boundary regex prevents stripping "a"
+    # from inside words like "area" or "annually"
+    s = re.sub(r"\b(a|an|the)\b", " ", s)
+
+    # Step 4: collapse whitespace
+    s = " ".join(s.split())
+
+    return s
 
 
 def exact_match(pred: str, gold: str) -> int:
     """Return 1 if normalized prediction equals normalized gold."""
-    # TODO: compare normalized values, return int
-    raise NotImplementedError("exact_match not implemented")
+    return int(normalize_answer(pred) == normalize_answer(gold))
 
 
 def token_f1(pred: str, gold: str) -> float:
@@ -71,22 +89,41 @@ def token_f1(pred: str, gold: str) -> float:
 
     Empty handling:
       - both empty -> 1.0
-      - one empty -> 0.0
+      - one empty  -> 0.0
     Returns float in [0.0, 1.0]; never NaN.
     """
-    # TODO: normalize, split, handle empty, compute multiset overlap, return F1
-    raise NotImplementedError("token_f1 not implemented")
+    pred_tokens = normalize_answer(pred).split()
+    gold_tokens = normalize_answer(gold).split()
+
+    # Edge cases
+    if not pred_tokens and not gold_tokens:
+        return 1.0
+    if not pred_tokens or not gold_tokens:
+        return 0.0
+
+    # Multiset (bag-of-words) overlap
+    pred_counter = collections.Counter(pred_tokens)
+    gold_counter = collections.Counter(gold_tokens)
+    common = sum((pred_counter & gold_counter).values())
+
+    if common == 0:
+        return 0.0
+
+    precision = common / len(pred_tokens)
+    recall    = common / len(gold_tokens)
+    f1        = (2 * precision * recall) / (precision + recall)
+    return f1
 
 
 # -- Task 2: Build the QA pipeline -------------------------------------------
 
 def build_qa_pipeline(model_name: str):
     """Construct a Hugging Face question-answering pipeline."""
-    # TODO: build a question-answering pipeline using the given model name (same as the drill)
-    raise NotImplementedError("build_qa_pipeline not implemented")
+    from transformers import pipeline
+    return pipeline("question-answering", model=model_name)
 
 
-# -- Task 3: Predict one answer ---------------------------------------------
+# -- Task 3: Predict one answer ----------------------------------------------
 
 def predict_one(qa, question: str, context: str) -> str:
     """
@@ -94,8 +131,8 @@ def predict_one(qa, question: str, context: str) -> str:
 
     Returns the answer STRING only (not the full pipeline output dict).
     """
-    # TODO: invoke the pipeline on the (question, context) pair and return only the predicted answer string
-    raise NotImplementedError("predict_one not implemented")
+    result = qa(question=question, context=context)
+    return result["answer"]
 
 
 # -- Task 4: Evaluate over the dataset ---------------------------------------
@@ -116,9 +153,39 @@ def evaluate_qa(qa, examples: pd.DataFrame) -> dict:
         }
     context_excerpt is the first 80 chars of the context (CSV-friendly).
     """
-    # TODO: iterate over examples, call predict_one, compute em + f1
-    # TODO: build predictions list, aggregate em/f1, return
-    raise NotImplementedError("evaluate_qa not implemented")
+    predictions = []
+
+    for _, row in examples.iterrows():
+        qid      = str(row["qid"])
+        question = str(row["question"])
+        context  = str(row["context"])
+        gold     = str(row["gold_answer"])
+
+        predicted = predict_one(qa, question, context)
+
+        em = exact_match(predicted, gold)
+        f1 = token_f1(predicted, gold)
+
+        predictions.append({
+            "qid":              qid,
+            "question":         question,
+            "context_excerpt":  context[:80],
+            "gold_answer":      gold,
+            "predicted_answer": predicted,
+            "em":               em,
+            "f1":               round(f1, 4),
+        })
+
+    n       = len(predictions)
+    mean_em = sum(p["em"] for p in predictions) / n if n else 0.0
+    mean_f1 = sum(p["f1"] for p in predictions) / n if n else 0.0
+
+    return {
+        "em":          round(mean_em, 4),
+        "f1":          round(mean_f1, 4),
+        "n":           n,
+        "predictions": predictions,
+    }
 
 
 # -- Task 5: Orchestrate -----------------------------------------------------

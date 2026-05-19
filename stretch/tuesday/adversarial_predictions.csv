@@ -1,0 +1,31 @@
+qid,question,context_excerpt,gold_answer,predicted_answer,em,f1,pattern_tag
+ADV_001,Which company developed the new AI chatbot?,"Tech giant Google announced a new AI chatbot named Gemini. Meanwhile, Microsoft ",Google,Google,1,1.0,same-type-distractor
+ADV_002,Who directed the movie Interstellar?,"Christopher Nolan directed Inception in 2010, Dunkirk in 2017, and Interstellar ",Christopher Nolan,Christopher Nolan,1,1.0,same-type-distractor
+ADV_003,Which city hosted the 2020 Summer Olympics?,"Tokyo hosted the 2020 Summer Olympics, which were delayed to 2021. London hosted",Tokyo,Tokyo,1,1.0,same-type-distractor
+ADV_004,Who won the 2023 Nobel Prize in Physics?,"Anne L’Huillier, Pierre Agostini, and Ferenc Krausz won the 2023 Nobel Prize in ","Anne L’Huillier, Pierre Agostini, and Ferenc Krausz",Ferenc Krausz,0,0.4444,same-type-distractor
+ADV_005,Which team won the 2024 Super Bowl?,The Kansas City Chiefs won the 2024 Super Bowl. The San Francisco 49ers were the,Kansas City Chiefs,Kansas City Chiefs,1,1.0,same-type-distractor
+ADV_006,Who painted the Mona Lisa?,Leonardo da Vinci painted the Mona Lisa. Michelangelo painted the Sistine Chapel,Leonardo da Vinci,Leonardo da Vinci,1,1.0,same-type-distractor
+ADV_007,Which country invented pizza?,"Italy invented pizza in Naples. Greece has a similar dish called pita, and Franc",Italy,Italy,1,1.0,same-type-distractor
+ADV_008,Who wrote 1984?,"George Orwell wrote 1984 in 1949. Aldous Huxley wrote Brave New World, and Ray B",George Orwell,George Orwell,1,1.0,same-type-distractor
+ADV_009,Which planet is known as the Red Planet?,"Mars is known as the Red Planet. Venus is the hottest planet, and Jupiter is the",Mars,Mars,1,1.0,same-type-distractor
+ADV_010,Who was the first person to walk on the Moon?,Neil Armstrong was the first person to walk on the Moon in 1969. Buzz Aldrin was,Neil Armstrong,Neil Armstrong,1,1.0,same-type-distractor
+ADV_011,Which company released the iPhone?,"Apple released the first iPhone in 2007. Samsung released the Galaxy series, and",Apple,Samsung,0,0.0,same-type-distractor
+ADV_012,Who discovered penicillin?,Alexander Fleming discovered penicillin in 1928. Louis Pasteur developed pasteur,Alexander Fleming,Alexander Fleming,1,1.0,same-type-distractor
+ADV_013,Which country hosted the 2014 FIFA World Cup?,"Brazil hosted the 2014 FIFA World Cup. Russia hosted in 2018, and Qatar in 2022.",Brazil,Brazil,1,1.0,same-type-distractor
+ADV_014,Who composed the Moonlight Sonata?,Ludwig van Beethoven composed the Moonlight Sonata. Wolfgang Amadeus Mozart comp,Ludwig van Beethoven,Ludwig van Beethoven,1,1.0,same-type-distractor
+ADV_015,Which ocean is the largest?,The Pacific Ocean is the largest ocean on Earth. The Atlantic Ocean is the secon,Pacific Ocean,Pacific Ocean,1,1.0,same-type-distractor
+ADV_016,Who was the 44th President of the United States?,Barack Obama was the 44th President of the United States. George W. Bush was the,Barack Obama,Barack Obama,1,1.0,same-type-distractor
+ADV_017,Which compound has the chemical formula H2O?,"Water is a compound with the chemical formula H2O. Oxygen is O2, and hydrogen is",Water,Water,1,1.0,same-type-distractor
+ADV_018,Who wrote Pride and Prejudice?,"Jane Austen wrote Pride and Prejudice. Charlotte Brontë wrote Jane Eyre, and Emi",Jane Austen,Jane Austen,1,1.0,same-type-distractor
+ADV_019,Which mountain is the tallest in the world?,"Mount Everest is the tallest mountain in the world. K2 is the second tallest, an",Mount Everest,Mount Everest,1,1.0,same-type-distractor
+ADV_020,Who invented the light bulb?,Thomas Edison invented the practical incandescent light bulb. Nikola Tesla devel,Thomas Edison,Thomas Edison,1,1.0,same-type-distractor
+ADV_021,Which country is known as the Land of the Rising Sun?,"Japan is known as the Land of the Rising Sun. China is the Middle Kingdom, and I",Japan,Japan,1,1.0,same-type-distractor
+ADV_022,Who directed The Godfather?,Francis Ford Coppola directed The Godfather. Martin Scorsese directed Goodfellas,Francis Ford Coppola,Francis Ford Coppola,1,1.0,same-type-distractor
+ADV_023,Which planet is closest to the Sun?,"Mercury is the closest planet to the Sun. Venus is the second closest, and Earth",Mercury,Mercury,1,1.0,same-type-distractor
+ADV_024,Who won the 2023 FIFA Women's World Cup?,"Spain won the 2023 FIFA Women's World Cup. England was the runner-up, and the Un",Spain,Spain,1,1.0,same-type-distractor
+ADV_025,Which company developed the Android operating system?,"Google developed the Android operating system. Apple developed iOS, and Microsof",Google,Google,1,1.0,same-type-distractor
+ADV_026,Who painted The Starry Night?,"Vincent van Gogh painted The Starry Night. Claude Monet painted Water Lilies, an",Vincent van Gogh,Vincent van Gogh,1,1.0,same-type-distractor
+ADV_027,Which country has the largest population?,"China has the largest population in the world. India has the second largest, and",China,China,1,1.0,same-type-distractor
+ADV_028,Who was the first female Prime Minister of the United Kingdom?,Margaret Thatcher was the first female Prime Minister of the United Kingdom. The,Margaret Thatcher,Margaret Thatcher,1,1.0,control
+ADV_029,Which animal is known as the King of the Jungle?,"The lion is known as the King of the Jungle. The tiger is the largest cat, and t",lion,lion,1,1.0,control
+ADV_030,Who wrote Harry Potter?,J.K. Rowling wrote the Harry Potter series. J.R.R. Tolkien wrote The Lord of the,J.K. Rowling,J.K. Rowling,1,1.0,control

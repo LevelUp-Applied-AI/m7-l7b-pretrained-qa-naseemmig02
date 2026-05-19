@@ -23,10 +23,12 @@ def load_adversarial_set(path: str = "stretch/tuesday/adversarial_set.csv") -> p
 
     Verifies columns: qid, question, context, gold_answer, pattern_tag.
     """
-    # TODO: read the CSV at the given path
-    # TODO: verify all five required columns exist; raise a clear error if any are missing
-    # TODO: return the DataFrame
-    raise NotImplementedError("load_adversarial_set not implemented")
+    df = pd.read_csv(path)
+    required = {"qid", "question", "context", "gold_answer", "pattern_tag"}
+    missing = required - set(df.columns)
+    if missing:
+        raise ValueError(f"{path} is missing required columns: {missing}")
+    return df
 
 
 def evaluate_adversarial(qa, df: pd.DataFrame) -> dict:
@@ -40,11 +42,34 @@ def evaluate_adversarial(qa, df: pd.DataFrame) -> dict:
           "predictions": [ ... lab.evaluate_qa-shaped entries plus pattern_tag ... ],
         }
     """
-    # TODO: call lab.evaluate_qa for the aggregate metrics + predictions list
-    # TODO: enrich each prediction with its pattern_tag (lookup from df by qid)
-    # TODO: compute per-pattern aggregates (group by pattern_tag, mean em + f1, count)
-    # TODO: return the combined dict
-    raise NotImplementedError("evaluate_adversarial not implemented")
+    result = lab.evaluate_qa(qa, df)
+    # Create a map from qid to pattern_tag
+    qid_to_tag = df.set_index("qid")["pattern_tag"].to_dict()
+    # Enrich predictions with pattern_tag
+    for pred in result["predictions"]:
+        pred["pattern_tag"] = qid_to_tag[str(pred["qid"])]
+    
+    # Compute per-pattern aggregates
+    per_pattern = {}
+    for tag, group_df in df.groupby("pattern_tag"):
+        # Get predictions for this tag
+        tag_preds = [p for p in result["predictions"] if p["pattern_tag"] == tag]
+        n = len(tag_preds)
+        mean_em = sum(p["em"] for p in tag_preds) / n if n else 0.0
+        mean_f1 = sum(p["f1"] for p in tag_preds) / n if n else 0.0
+        per_pattern[tag] = {
+            "em": round(mean_em, 4),
+            "f1": round(mean_f1, 4),
+            "n": n
+        }
+    
+    return {
+        "em": result["em"],
+        "f1": result["f1"],
+        "n": result["n"],
+        "per_pattern": per_pattern,
+        "predictions": result["predictions"]
+    }
 
 
 def main() -> None:
